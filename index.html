@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivilTrack｜工地進度與里程碑管理平台</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><strong>▥　CivilTrack</strong><span>工地進度與里程碑管理平台</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">工程進度總覽</p><h1 id="project"></h1><p id="today"></p></div><div class="actions"><button id="rename">設定工程名稱</button><button id="csv">匯出 CSV</button><button id="print">列印甘特圖</button></div></section>
+<p id="notice" role="status"></p>
+<section class="stats" aria-label="工程統計" id="stats"></section>
+<section class="panel">
+<div class="heading"><div><h2>施工進度甘特圖</h2><p>預定工期與重要里程碑</p></div><div class="actions"><button id="add" class="primary">＋ 新增工項</button><button id="addMilestone">＋ 新增里程碑</button></div></div>
+<div class="toolbar"><label>進度狀態 <select id="filter"><option value="all">全部</option><option value="active">進行中</option><option value="late">已延遲</option><option value="done">已完成</option><option value="pending">未開工</option></select></label><div class="legend"><span class="done">已完成</span><span class="active">進行中</span><span class="late">已延遲</span><span class="pending">未開工</span><span class="key">◆ 里程碑</span><span>┊ 今日</span></div></div>
+<div id="chart" class="scroll" tabindex="0" aria-label="可橫向捲動的甘特圖"></div>
+</section>
+<section class="panel details"><div class="heading"><div><h2>工項及里程碑明細</h2><p>工期採日曆天，起始日計入工期。</p></div></div><div class="scroll" tabindex="0" aria-label="可橫向捲動的工作明細"><table><thead><tr><th>工項／里程碑</th><th>負責廠商</th><th>開始日期</th><th>工期</th><th>預定完成</th><th>進度</th><th>狀態</th><th>逾期</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<dialog id="editor"><form id="editForm"><h2 id="editTitle"></h2><label id="nameLabel">名稱<input name="name" maxlength="80" required></label><label id="startLabel">開始日期<input name="start" type="date" min="2000-01-01" max="2099-12-31" required></label><div id="taskFields"><label>工期（日曆天）<input name="days" type="number" min="1" max="3650" required></label><label>負責廠商<input name="vendor" maxlength="80" required></label><label>完成百分比<input name="progress" type="number" min="0" max="100" required></label><label>實際已開工<input name="started" type="checkbox"></label><output id="planned"></output></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">儲存</button></div></form></dialog>
+</body></html>
